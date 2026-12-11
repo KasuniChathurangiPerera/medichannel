@@ -1,0 +1,42 @@
+﻿spring.application.name=medichannel-api
+server.port=8080
+
+# PostgreSQL Database
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/medichannel}
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_VALUE_HERE
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+spring.jpa.properties.hibernate.jdbc.time_zone=Asia/Colombo
+spring.jpa.show-sql=false
+
+# Time Zone
+spring.jackson.time-zone=Asia/Colombo
+
+# Actuator
+management.endpoints.web.exposure.include=health,info
+management.endpoint.health.show-details=never
+
+# Server Compression
+server.compression.enabled=true
+server.compression.mime-types=application/json,text/html,text/plain
+
+# Frontend CORS
+app.frontend-origin=${FRONTEND_ORIGIN:http://localhost:3000}
+
+# Security Keys
+app.security.encryption-key=YOUR_VALUE_HERE
+app.security.hmac-key=YOUR_VALUE_HERE
+app.security.jwt-secret=YOUR_VALUE_HERE
+
+# First Admin Bootstrap (created at start-up if no ADMIN exists)
+app.bootstrap.admin.email=YOUR_VALUE_HERE
+app.bootstrap.admin.password=YOUR_VALUE_HERE
+
+# Optional Test Staff Bootstrap (local testing only when env vars are set)
+app.bootstrap.doctor.email=YOUR_VALUE_HERE
+app.bootstrap.doctor.password=YOUR_VALUE_HERE
+app.bootstrap.manager.email=YOUR_VALUE_HERE
+app.bootstrap.manager.password=YOUR_VALUE_HERE
